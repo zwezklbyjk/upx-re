@@ -1,0 +1,8 @@
+*.pyc
+__pycache__/
+*.gpr
+*.rep/
+*.prp
+/tmp/
+/out/
+*.dmp
