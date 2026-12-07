@@ -77,7 +77,10 @@ def scan():
                     continue
                 rel = signed32(read_u32(target_address.add(1)))
                 target = target_address.add(5 + rel)
-                if target.getOffset() <= entry.add(MAX_STUB).getOffset():
+                # The OEP normally sits below the stub, so check both sides.
+                stub_start = entry.getOffset()
+                target_offset = target.getOffset()
+                if stub_start <= target_offset <= entry.add(MAX_STUB).getOffset():
                     continue
             except Exception:
                 continue
