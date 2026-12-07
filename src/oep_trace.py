@@ -54,7 +54,9 @@ def find_oep(entry):
                 target = jump.add(5 + rel)
             except Exception:
                 continue
-            if target.getOffset() > entry.add(MAX_STUB).getOffset():
+            stub_start = entry.getOffset()
+            target_offset = target.getOffset()
+            if not (stub_start <= target_offset <= entry.add(MAX_STUB).getOffset()):
                 return offset, jump, target
     return None
 
